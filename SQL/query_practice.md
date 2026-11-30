@@ -301,6 +301,104 @@ SELECT C.first_name, C.last_name, O.order_id FROM Customers C INNER JOIN Orders 
 10. List each customer's first_name, age, and status for rows where a matching record exists in Shippings.
 SELECT C.first_name, C.age, S.status FROM Customers C INNER JOIN Shippings S ON C.customer_id = S.customer;
 
+*** LEFT JOIN ***
+1. List all customers (first_name, last_name) along with any item they have ordered, including customers who placed no orders.
+SELECT C.first_name, C.last_name, O.item FROM Customers C LEFT JOIN Orders O ON C.customer_id = O.customer_id;
+
+2. Show every customer's customer_id, first_name, and shipping status, keeping customers even if they have no shipping record.
+SELECT C.customer_id, C.first_name, S.status FROM Customers C LEFT JOIN Shippings S ON C.customer_id = S.customer;
+
+3. Find all customers (first_name, country) and their order_ids, then filter or identify which customers have NULL for order_id.
+SELECT C.first_name, C.country, O.order_id FROM Customers C LEFT JOIN Orders O ON C.customer_id = O.customer_id WHERE O.order_id IS NULL;
+
+4. List all orders (order_id, item, amount) along with the matching shipping status, keeping all orders even if no shipping row matches.
+SELECT O.order_id, O.amount, O.item, S.status FROM Orders O LEFT JOIN Shippings S ON O.customer_id = S.customer;
+
+5. Display all customers (first_name, age) along with both their ordered item and shipping status using LEFT JOINs.
+SELECT C.first_name, C.age, O.item, S.status FROM Customers C LEFT JOIN Orders O ON C.customer_id = O.customer_id LEFT JOIN Shippings S ON C.customer_id = S.customer;
+
+*** RIGHT JOIN ***
+*** JOIN ***
+1. Show patient_id, first_name, last_name from patients whos diagnosis is 'Dementia'.
+Primary diagnosis is stored in the admissions table.
+SELECT patients.patient_id, first_name, last_name FROM patients INNER JOIN admissions ON patients.patient_id = admissions.patient_id WHERE diagnosis = 'Dementia';
+
+2. Show first_name, last_name, and the total number of admissions attended for each doctor.
+
+Every admission has been attended by a doctor.
+SELECT first_name, last_name, count(patient_id) From doctors INNER JOIN admissions ON doctors.doctor_id = admissions.attending_doctor_id GROUP BY first_name, last_name;
+
+3. Display the total amount of patients for each province. Order by descending.
+SELECT province_name,
+COUNT(patient_id) AS patient_count 
+FROM province_names JOIN patients 
+ON province_names.province_id = patients.province_id 
+GROUP BY patients.province_id 
+ORDER BY patient_count DESC;
+
+4. For every admission, display the patient's full name, their admission diagnosis, and their doctor's full name who diagnosed their problem.
+SELECT p.first_name||' '||p.last_name AS patient_name, 
+a.diagnosis, d.first_name||' '||d.last_name AS doctor_name 
+FROM admissions a JOIN doctors d ON a.attending_doctor_id = d.doctor_id 
+JOIN patients p ON a.patient_id = p.patient_id;
+
+5. Show patient_id, first_name, last_name, and attending doctor's specialty.
+Show only the patients who has a diagnosis as 'Epilepsy' and the doctor's first name is 'Lisa'
+Check patients, admissions, and doctors tables for required information.
+SELECT p.patient_id, p.first_name, p.last_name, d.specialty AS attending_docto_speciality FROM admissions a JOIN doctors d ON a.attending_doctor_id= doctor_id
+JOIN patients p ON a.patient_id = p.patient_id 
+WHERE a.diagnosis = 'Epilepsy' AND d.first_name = 'Lisa';
+
+6. All patients who have gone through admissions, can see their medical documents on our site. Those patients are given a temporary password after their first admission. Show the patient_id and temp_password.
+
+The password must be the following, in order:
+1. patient_id
+2. the numerical length of patient's last_name
+3. year of patient's birth_date
+SELECT DISTINCT a.patient_id, CONCAT(a.patient_id,LEN(p.last_name),
+YEAR(birth_date)) AS temp_password FROM admissions a 
+JOIN patients p ON a.patient_id = p.patient_id;
+
+Show the ProductName, CompanyName, CategoryName from the products, suppliers, and categories table
+
+*** GROUP BY ***
+1. Show the category_name and the average product unit price for each category rounded to 2 decimal places.
+SELECT category_name, ROUND(AVG(unit_price),2)FROM 
+categories JOIN products ON 
+categories.category_id = products.category_id 
+GROUP BY category_name
+
+2. Show the total amount of orders for each year/month.
+SELECT COUNT(*) AS no_of_orders, 
+YEAR(order_date) AS order_year, MONTH(order_date) 
+AS order_month 
+FROM orders GROUP BY 
+order_year, order_month
+
+3. Show the employee's first_name and last_name, a "num_orders" column with a count of the orders taken, and a column called "Shipped" that displays "On Time" if the order shipped_date is less or equal to the required_date, "Late" if the order shipped late, "Not Shipped" if shipped_date is null.
+Order by employee last_name, then by first_name, and then descending by number of orders.
+
+SELECT first_name, last_name, count(order_id) AS num_orders, 
+CASE
+    WHEN shipped_date <= required_date THEN "On Time"
+    WHEN shipped_date > required_date THEN "Late"
+    WHEN shipped_date IS NULL THEN "Not Shipped"
+    ELSE "Nothing"
+  END AS Shipped
+FROM orders JOIN employees ON orders.employee_id = employees.employee_id 
+GROUP BY first_name, last_name, shipped
+Order by employees.last_name, employees.first_name, num_orders DESC
+
+4. Show how much money the company lost due to giving discounts each year, order the years from most recent to least recent. Round to 2 decimal places
+SELECT YEAR(order_date) AS order_year, 
+ROUND(SUM(unit_price*quantity*discount),2) 
+AS discount_amount FROM order_details 
+JOIN orders ON order_details.order_id = orders.order_id 
+JOIN products ON order_details.product_id = products.product_id 
+GROUP BY YEAR(order_date) 
+ORDER BY order_year DESC;
+
+
 
 
 

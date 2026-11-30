@@ -266,6 +266,91 @@ Use SQL INNER JOIN clause to merge rows from two tables based on a condition.
 3. *** FULL JOIN (or FULL OUTER JOIN) ***
 * **Definition:** Returns all records when there is a match in either the **left** (table1) or **right** (table2) table.
 * **Unmatched Rows:** Combines the results of both `LEFT` and `RIGHT` joins. Any unmatched rows from either side will display `NULL` values for the missing table's columns.
+4. *** CROSS JOIN *** The CROSS JOIN clause is an optional clause of the SELECT statement. The CROSS JOIN clause allows you to create combinations of all rows from two tables.
+Here’s the syntax of the CROSS JOIN clause:
+SELECT
+  select_list
+FROM
+  table1
+  CROSS JOIN table2;
+In this syntax:
+First, provide the first table in the FROM clause.
+Second, specify the second table you want to merge the rows of the first table in the CROSS JOIN clause.
+Unlike a left join, right join, inner join, and full join, the cross join does not have a condition.
+The CROSS JOIN clause merges every row from the first table (table1) with every row in the second table (table2). It returns a result set that includes all possible combinations of the rows in both tables.
+
+*** ACID PROPERTY ***
+Transactions are fundamental operations that allow us to modify and retrieve data. However, to ensure the integrity of a database, it is important that these transactions are executed in a way that maintains consistency, correctness, and reliability even in the case of failures/errors. This is where the ACID properties come into play.
+ilures/errors. This is where the ACID properties come into play.
+1. # Atomicity
+Atomicity means a transaction is all-or-nothing either all its operations succeed, or none are applied. If any part fails, the entire transaction is rolled back to keep the database consistent.
+
+Commit: If the transaction is successful, the changes are permanently applied.
+Abort/Rollback: If the transaction fails, any changes made during the transaction are discarded.
+*** With Atomicity, if any part of the transaction fails, the entire process is rolled back to its original state, and no partial changes are made. ***
+
+2. # Consistency 
+Consistency in transactions means that the database must remain in a valid state before and after a transaction.
+A valid state follows all defined rules, constraints, and relationships (like primary keys, foreign keys, etc.).
+If a transaction violates any of these rules, it is rolled back to prevent corrupt or invalid data.
+If a transaction deducts money from one account but doesn't add it to another (in a transfer), it violates consistency.
+Example: Suppose the sum of all balances in a bank system should always be constant. Before a transfer, the total balance is $700. After the transaction, the total balance should remain $700. If the transaction fails in the middle (like updating one account but not the other), the system should maintain its consistency by rolling back the transaction.
+Total before T occurs = 500 + 200 = 700 .
+Total after T occurs = 400 + 300 = 700 .
+
+3. # Isolation 
+Isolation ensures that transactions run independently without affecting each other. Changes made by one transaction are not visible to others until they are committed.
+It ensures that the result of concurrent transactions is the same as if they were run one after another, preventing issues like:
+Dirty reads: reading uncommitted data
+Non-repeatable reads: data changes between two reads
+Phantom reads: new rows appear during a transaction
+Example: Consider two transactions T and T''.
+X = 500, Y = 500
+Explanation:
+1. Transaction T:
+T wants to transfer $50 from X to Y.
+T reads Y (value: 500), deducts $50 from X (new X = 450), and adds $50 to Y (new Y = 550).
+2. Transaction T'':
+T'' starts and reads X (500) and Y (500).
+It calculates the sum: 500 + 500 = 1000.
+Meanwhile, values of X and Y change to 450 and 550 respectively.
+So, the correct sum should be 450 + 550 = 1000.
+Isolation ensures that T'' does not read outdated values while another transaction (T) is still in progress.
+Transactions should be independent, and T'' should access the final values only after T commits.
+This avoids inconsistent results, like the incorrect sum calculated by T''.
+
+4. # Durability
+Durability ensures that once a transaction is committed, its changes are permanently saved, even if the system fails. The data is stored in non-volatile memory, so the database can recover to its last committed state without losing data.
+Example: After successfully transferring money from Account A to Account B, the changes are stored on disk. Even if there is a crash immediately after the commit, the transfer details will still be intact when the system recovers, ensuring durability.
+
+
+*** NOT OPERATOR ***
+The NOT operator allows you to negate a condition. It returns the opposite of the condition’s result:
+NOT condition
+If the condition is true, the NOT operator makes it false and vice versa. However, if the condition is NULL, the NOT operator returns NULL
+
+*** GROUP BY ***
+The GROUP BY is an optional clause of the SELECT statement. The GROUP BY clause allows you to group rows based on values of one or more columns. It returns one row for each group.
+The following shows the basic syntax of the GROUP BY clause:
+In practice, you often use the GROUP BY clause with an aggregate function such as MIN, MAX, AVG, SUM, or COUNT to calculate a measure that provides the information for each group.
+If a grouping column contains NULL values, all NULL values are summarized into a single group because the GROUP BY clause considers all NULL values equal.
+
+## SQL CASE Statement
+The CASE statement goes through conditions and returns a value when the first condition is met (like an if-then-else statement). So, once a condition is true, it will stop reading and return the result. If no conditions are true, it returns the value in the ELSE clause.
+
+If there is no ELSE part and no conditions are true, it returns NULL.
+
+CASE Syntax
+
+CASE
+      WHEN condition1 THEN result1
+      WHEN condition2 THEN result2
+      WHEN conditionN THEN resultN
+      ELSE result
+  END;
+
+
+
 
 
 
