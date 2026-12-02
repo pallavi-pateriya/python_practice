@@ -279,6 +279,15 @@ Second, specify the second table you want to merge the rows of the first table i
 Unlike a left join, right join, inner join, and full join, the cross join does not have a condition.
 The CROSS JOIN clause merges every row from the first table (table1) with every row in the second table (table2). It returns a result set that includes all possible combinations of the rows in both tables.
 
+*** HAVING CLAUSE ***
+The GROUP BY clause groups rows of a result set into groups. To specify a condition for filtering groups, you use a HAVING clause.
+# HAVING vs. WHERE 
+The WHERE clause applies a condition to rows before the rows are summarized into groups by the GROUP BY clause. However, the HAVING clause applies a condition to the groups after the rows are grouped into groups.
+
+Therefore, it is important to note that the HAVING clause is applied after whereas the WHERE clause is applied before the GROUP BY clause.
+
+
+
 *** ACID PROPERTY ***
 Transactions are fundamental operations that allow us to modify and retrieve data. However, to ensure the integrity of a database, it is important that these transactions are executed in a way that maintains consistency, correctness, and reliability even in the case of failures/errors. This is where the ACID properties come into play.
 ilures/errors. This is where the ACID properties come into play.
@@ -349,6 +358,49 @@ CASE
       ELSE result
   END;
 
+ ## Normal Forms in DBMS
+Normal forms are a set of progressive rules (or design checkpoints) for relational schemas that reduce redundancy and prevent data anomalies. Each normal form ( 1NF, 2NF, 3NF, BCNF, 4NF, 5NF ) is stricter than the previous one: meeting a higher normal form implies the lower ones are satisfied. Think of them as layers of cleanliness for your tables: the deeper you go, the fewer redundancy and integrity problems you’ll have.
+
+Benefits of using Normal Forms
+
+Reduce duplicate data and wasted storage.
+Prevent insert, update, and delete anomalies.
+Improve data consistency and integrity.
+Make the schema easier to maintain and evolve.
+1. # First Normal Form (1NF): Eliminating Duplicate Records
+A table is in 1NF if it satisfies the following conditions:
+All columns contain atomic values (i.e., indivisible values).
+Each row is unique (i.e., no duplicate rows).
+Each column has a unique name.
+The order in which data is stored does not matter.
+
+2. # Second Normal Form (2NF): Eliminating Partial Dependency
+A relation is in 2NF if it satisfies the conditions of 1NF and additionally, contains no partial dependency exists, meaning every non-prime attribute (non-key attribute) must depend on the entire primary key, not just a part of it.
+Example: For a composite key (StudentID, CourseID), if the "StudentName" depends only on "StudentID" and not on the entire key, it violates 2NF. To normalize, move StudentName into a separate table where it depends only on "StudentID".
+
+3. # Third Normal Form (3NF): Eliminating Transitive Dependency
+A relation is in 3NF if it satisfies 2NF and additionally, there are no transitive dependencies. In simpler terms, non-prime attributes should not depend on other non-prime attributes.
+Example: Consider a table with (StudentID, CourseID, Instructor). If Instructor depends on "CourseID", and "CourseID" depends on "StudentID", then Instructor indirectly depends on "StudentID", which violates 3NF. To resolve this, place Instructor in a separate table linked by "CourseID".
+ * Transitive Dependency
+If the value of a non-primary attribute can be defined using another non-primary attribute then it is called a transitive dependency.
+When any attribute does not require primary key and can easily get value using another non-primary attribute then it is called as Transitive Dependency.
+Example
+Let's take an example, we have a table where we have columns of student roll number, name, city where student live, and zip-code of city .
+
+4. # Boyce-Codd Normal Form (BCNF): The Strongest Form of 3NF
+BCNF is a stricter version of 3NF where for every non-trivial functional dependency (X → Y), X must be a superkey (a unique identifier for a record in the table).
+Example: If a table has a dependency (StudentID, CourseID) → Instructor, but neither "StudentID" nor "CourseID" is a superkey, then it violates BCNF. To bring it into BCNF, decompose the table so that each determinant is a candidate key.
+
+The Fourth Normal Form (4NF) is a level of database normalization where there are no non-trivial multivalued dependencies other than a candidate key. It builds on the first three normal forms (1NF, 2NF and 3NF) and the Boyce-Codd Normal Form (BCNF). It states that, in addition to a database meeting the requirements of BCNF, it must not contain more than one multivalued dependency. It is an extension of Boyce-Codd Normal Form (BCNF) and ensures that a relation does not contain multiple independent one-to-many relationships within a single table.
+A relation R is in 4NF if and only if the following conditions are satisfied: 
+
+It should be in the Boyce-Codd Normal Form (BCNF).
+The table should not have any Multi-valued Dependency.
+
+5. # Fourth Normal Form (4NF): Removing Multi-Valued Dependencies
+A table is in 4NF if it is in BCNF and has no multi-valued dependencies. A multi-valued dependency occurs when one attribute determines another, and both attributes are independent of all other attributes in the table.
+
+Example: Consider a table where (StudentID, Language, Hobby) are attributes. If a student can have multiple hobbies and languages, a multi-valued dependency exists. To resolve this, split the table into separate tables for Languages and Hobbies.
 
 
 

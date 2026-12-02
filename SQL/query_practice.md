@@ -398,7 +398,18 @@ JOIN products ON order_details.product_id = products.product_id
 GROUP BY YEAR(order_date) 
 ORDER BY order_year DESC;
 
+5. Show unique first names from the patients table which only occurs once in the list.
 
+For example, if two or more people are named 'John' in the first_name column then don't include their name in the output list. If only 1 person is named 'Leo' then include them in the output.
+
+SELECT patients.first_name FROM patients GROUP BY patients.first_name having count(patients.first_name) = 1;
+
+6. Show patient_id, diagnosis from admissions. Find patients admitted multiple times for the same diagnosis.
+SELECT patient_id, diagnosis from admissions GROUP BY patient_id, diagnosis HAVING count(*) > 1
+
+7. Show the city and the total number of patients in the city.
+Order from most to least patients and then by city name ascending.
+SELECT city, count(patient_id) AS number_of_patient FROM patients group by city ORDER BY number_of_patient DESC, city;
 
 
 
