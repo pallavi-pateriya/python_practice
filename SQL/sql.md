@@ -390,21 +390,390 @@ Let's take an example, we have a table where we have columns of student roll num
 4. # Boyce-Codd Normal Form (BCNF): The Strongest Form of 3NF
 BCNF is a stricter version of 3NF where for every non-trivial functional dependency (X → Y), X must be a superkey (a unique identifier for a record in the table).
 Example: If a table has a dependency (StudentID, CourseID) → Instructor, but neither "StudentID" nor "CourseID" is a superkey, then it violates BCNF. To bring it into BCNF, decompose the table so that each determinant is a candidate key.
+5. # Fourth Normal Form (4NF): Removing Multi-Valued Dependencies
 
 The Fourth Normal Form (4NF) is a level of database normalization where there are no non-trivial multivalued dependencies other than a candidate key. It builds on the first three normal forms (1NF, 2NF and 3NF) and the Boyce-Codd Normal Form (BCNF). It states that, in addition to a database meeting the requirements of BCNF, it must not contain more than one multivalued dependency. It is an extension of Boyce-Codd Normal Form (BCNF) and ensures that a relation does not contain multiple independent one-to-many relationships within a single table.
 A relation R is in 4NF if and only if the following conditions are satisfied: 
 
 It should be in the Boyce-Codd Normal Form (BCNF).
 The table should not have any Multi-valued Dependency.
-
-5. # Fourth Normal Form (4NF): Removing Multi-Valued Dependencies
 A table is in 4NF if it is in BCNF and has no multi-valued dependencies. A multi-valued dependency occurs when one attribute determines another, and both attributes are independent of all other attributes in the table.
 
 Example: Consider a table where (StudentID, Language, Hobby) are attributes. If a student can have multiple hobbies and languages, a multi-valued dependency exists. To resolve this, split the table into separate tables for Languages and Hobbies.
+6. # Fifth Normal Form (5NF): Eliminating Join Dependency
+5NF is one of the highest levels of normalization, also known as Project-Join Normal Form (PJNF).
+A table is said to be in 5NF if:
+It is already in 4NF
+It cannot be broken down into smaller tables without losing data
 
 
+# Types of Keys in DB
+1. Candidate Key
+The minimal set of attributes that can uniquely identify a tuple is known as a candidate key. For Example, STUD_NO in STUDENT relation.
+
+A candidate key is a minimal super key with no redundant attributes.
+It must contain unique values, ensuring that no two rows have the same value in the candidate key’s columns.
+Every table must have at least a single candidate key.
+A table can have multiple candidate keys but only one primary key.
+
+2. Super Key
+The set of one or more attributes (columns) that can uniquely identify a tuple (record) is known as Super Key. It may include extra attributes that aren't important for uniqueness but still uniquely identify the row.
+
+3. Alternate Key
+An alternate key is any candidate key in a table that is not chosen as the primary key. In other words, all the keys that are not selected as the primary key are considered alternate keys.
+
+An alternate key is also referred to as a secondary key because it can uniquely identify records in a table, just like the primary key.
+An alternate key can consist of one or more columns (fields) that can uniquely identify a record, but it is not the primary key
+
+4. Foreign Key
+A foreign key is an attribute in one table that refers to the primary key in another table. The table that contains the foreign key is called the referencing table and the table that is referenced is called the referenced table.
+
+5. Partial Key
+A partial key is chosen from a weak entity to help identify records, but it cannot uniquely identify a record by itself.
+
+Helps distinguish records in a weak entity when combined with data from a related strong entity.
+It cannot be NULL, as it is needed to identify records with other data.
+It can be a single column or a combination of columns.
+Ensures consistency when paired with data from a strong entity.
+• Building & Apartment: Apartment_Number can distinguish apartments inside a single building, but multiple buildings can have an apartment 101. Paired with Building_ID, it uniquely identifies an apartment.
+
+6. Primary Key
+A primary key is chosen from the set of candidate keys to uniquely identify each record in a table. For example, in the STUDENT table, both STUD_NO and STUD_PHONE can be candidate keys, but STUD_NO is selected as the primary key.
+
+It cannot be NULL, as each record must have a valid identifier.
+It may be single-column or composite (made of multiple columns).
+Databases often organize data using the primary key to allow faster access and searching.
+
+7. Unique key 
+• Unique Key: Prevents duplicate values in a column or set of columns, while generally allowing NULL values (behavior depends on the DBMS).
+	• Example: A UNIQUE constraint on an email column so two accounts cannot share the same email.
 
 
+# GROUPING SETS
+In SQL, the GROUP BY clause allows you to group rows into groups based on values in one or more columns. However, it only supports a single grouping.
+
+If you want to create multiple groupings within the same query, you can use the GROUPING SETS option of the GROUP BY clause.
+
+The GROUPING SETS clause is like having multiple GROUP BY clauses within the same query.
+
+Here’s the basic syntax of the GROUP BY clause with the GROUPING SETS:
+
+SELECT
+  column1,
+  column2,
+  aggregate_function (column_3)
+FROM
+  table_name
+GROUP BY
+  GROUPING SETS (
+      (column1, column2), 
+      (column1), 
+      (column2), 
+      ()
+  );
+
+# ROLLBACK
+In SQL, the GROUP BY clause allows you to group rows into groups based on values in one or more columns. However, it only supports a single grouping.
+
+If you want to create multiple groupings within the same query, you can use the GROUPING SETS option of the GROUP BY clause.
+
+The GROUPING SETS clause is like having multiple GROUP BY clauses within the same query.
+
+Here’s the basic syntax of the GROUP BY clause with the GROUPING SETS:
+
+SELECT
+  column1,
+  column2,
+  aggregate_function (column_3)
+FROM
+  table_name
+GROUP BY
+  GROUPING SETS (
+      (column1, column2), 
+      (column1), 
+      (column2), 
+      ()
+  );
+# UNION 
+The UNION operator allows you to combine the result sets of two SELECT statements into a single result set.
+
+Here’s the syntax of the UNION operator:
+
+SELECT 
+    column1, column2
+FROM
+    table1 
+UNION
+SELECT 
+    column3, column4
+FROM
+    table2;
+Summary 
+Use the UNION operator to combine result sets from two queries into a single result set.
+The UNION operator removes duplicate rows from the final result set.
+Use the UNION ALL operator to retain the duplicate rows.
+Place the ORDER BY in the second query to sort the rows in the final result set.
+
+# INTERSECT
+The INTERSECT operator finds the common rows of the result sets of two SELECT statements.
+
+Here’s the syntax of the INTERSECT operator:
+
+SELECT
+  column1,
+  column2
+FROM
+  table1
+INTERSECT
+SELECT
+  column1,
+  column2
+FROM
+  table2;
+
+Summary 
+Use the INTERSECT operator to find common rows of two result sets.
+The INTERSECT operator removes duplicate rows from the final result set.
+
+# MINUS
+The MINUS operator allows you to find the difference between two result sets of two SELECT statements. Here’s the syntax of the MINUS operator:
+
+SELECT
+  column1,
+  column2
+FROM
+  table1 
+MINUS
+SELECT
+  column1,
+  column2
+FROM
+  table2;
+The MINUS operator returns only the rows that appear in the result set of the first SELECT statement but not the second.
+
+# CREATE TABLE
+In relational databases, a table is a structured set of data organized into rows and columns:
+Rows represent records.
+Columns represent attributes of data.
+To create a new table, you use the CREATE TABLE statement. Here’s the basic syntax of the CREATE TABLE statement
+
+CREATE TABLE table_name (
+     column1 datatype constraint,
+     column2 datatype constraint,
+     ...
+);
+
+# NOT NULL Constraint
+To ensure that the column cannot have NULL, you can use the NOT NULL constraint.
+The NOT NULL constraint prevents inserting or updatingNULL into a specified column. It is helpful for defining important columns that should never be NULL.
+To apply a NOT NULL constraint to a column, you use the following syntax:
+column_name datatype NOT NULL
+
+# DROP TABLE
+To delete a table, you use the DROP TABLE statement.
+Here’s the syntax for the DROP TABLE statement:
+DROP TABLE table_name;
+
+# COMPOSITE KEY 
+• Composite primary key: A table's primary key built from multiple columns; none of those columns can contain NULL values.
+
+# IDENTITY Column
+SQL identity column is a column that automatically generates unique integer for each row when you insert a new row to the table.
+
+To define an identity column, you use the IDENTITY property with the following syntax:
+column_name datatype GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY [sequence_option]
+
+# ALTER TABLE
+In SQL, the ALTER TABLE statement changes the structure of an existing table.
+Here’s the syntax of the ALTER TABLE statement:
+ALTER TABLE table_name
+action;
+
+* ADD Column
+ALTER TABLE table_name
+ADD colum_name datatype constraint;
+
+* MODIFY Column
+ALTER TABLE table_name
+ALTER COLUMN column_name SET datatype;
+
+* RENAME Column
+ALTER TABLE table_name
+RENAME COLUMN column_name TO new_name;
+
+* ADD CONSTRAINT
+ALTER TABLE table_name
+ADD CONSTRAINT constraint_name constraint;
+
+Example - ALTER TABLE travel_requests
+ADD CONSTRAINT check_dates 
+CHECK(end_date >= start_date);
+
+* DROP CONSTRAINT 
+ALTER TABLE table_name
+DROP CONSTRAINT constraint_name;
+
+* ADD PRIMARY KEY
+ALTER TABLE table_name
+ADD PRIMARY KEY (column_name);
+
+* ADD FOREIGN KEY
+ALTER TABLE table1
+ADD CONSTRAINT constraint_name
+FOREIGN KEY (column1) REFERENCES table2(column2);
+
+* TRUNCATE TABLE statement. 
+The TRUNCATE TABLE statement deletes all data from a table very fast.
+Here’s the syntax of TRUNCATE TABLE statement:
+TRUNCATE TABLE table_name;
+
+# VIEW
+a view is a named query stored in the database system.
+Unlike a table, a view does not store data physically. The database system only stores the view’s definition.
+When you query data from a view, the database system executes the query to retrieve data from the underlying tables.
+In databases (such as SQL), a view is a virtual table based on the result of a SELECT query. Unlike a regular table, a standard view does not store data physically on disk; instead, it dynamically pulls and displays data from one or more underlying tables whenever you query it.
+
+# TRIGGER
+A trigger is a database object that executes a piece of code, a user-defined function, or a stored procedure in response to a specific event in a table. A trigger is always associated with a specific table. If the table is deleted, all the associated triggers are automatically deleted.
+A trigger is invoked either before or after the following event:
+
+INSERT – when a new row is inserted
+UPDATE – when an existing row is updated
+DELETE – when a row is deleted.
+TRUNCATE – when the table is truncated. (PostgreSQL).
+When you execute an INSERT, UPDATE, or DELETE statement against a table, the relational database management system (RDBMS) fires the corresponding trigger if it exists.
+
+CREATE TRIGGER trigger_name 
+[BEFORE|AFTER] event
+ON table_name trigger_type
+BEGIN
+  -- trigger_logic
+END;
 
 
+# CASE Expression
+The CASE expression allows you to add if-else logic to queries, making them more powerful. The CASE expression has two forms:
+Simple CASE expression.
+Searched CASE expression.
+
+# Simple CASE expression #
+
+CASE expression
+  WHEN when_expression_1 THEN result_1
+  WHEN when_expression_2 THEN result_2
+  WHEN when_expression_3 THEN result_3
+  ELSE else_result
+END
+
+Summary
+Use the CASE expression to add if-else logic to your query.
+Use simple CASE expression to evaluate one expression.
+Use searched CASE expression to evaluate multiple expressions.
+
+# SQL COALESCE function 
+In SQL, the COALESCE() function takes one or more arguments and returns the first non-NULL argument.
+
+Here’s the syntax of the COALESCE function:
+
+COALESCE(argument1, argument2,...);
+The COALESCE function evaluates its arguments from left to right and returns the first non-NULL argument.
+
+The COALESCE function will return NULL in case all input arguments are NULL.
+
+# NULLIF
+The NULLIF function compares two values and returns NULL if they are equal.
+
+Here’s the syntax of the NULLIF function:
+
+NULLIF(value1,value2);
+
+# SUBQUERY
+A subquery is an SQL query nested inside another query. The query that contains a subquery is known as an outer query.
+
+To write a subquery, you need to have a deep understanding of the SELECT statement:
+
+SELECT
+  select_list
+FROM
+  table1
+  INNER JOIN table2 ON join_condition
+WHERE
+  filter_condition;
+
+# WINDOW FUNCTIONS
+SQL window functions allow performing calculations across a set of rows that are related to the current row, without collapsing the result into a single value. They are commonly used for tasks like aggregates, rankings and running totals. The OVER clause defines the “window” of rows for the calculation. It can:
+
+PARTITION BY: It divides the data into groups using PARTITION BY.
+ORDER BY: It specifies the order of rows within each group using ORDER BY.
+With this, functions such as SUM(), AVG(), ROW_NUMBER(), RANK() and DENSE_RANK() can be applied in a controlled way.
+
+Syntax
+SELECT column_name1, 
+       window_function(column_name2) 
+       OVER ([PARTITION BY column_name3] [ORDER BY column_name4]) AS new_column
+FROM table_name;
+
+* Aggregate Window Functions
+Aggregate window functions calculate aggregates over a window of rows while retaining individual rows. Common aggregate functions include:
+
+SUM(): Sums values within a window.
+AVG(): Calculates the average value within a window.
+COUNT(): Counts the rows within a window.
+MAX(): Returns the maximum value in the window.
+MIN(): Returns the minimum value in the window.
+Example: Using AVG(), we will calculate the average salary within each department.
+
+SELECT name, age, department, salary,
+       AVG(salary) OVER (
+           PARTITION BY department
+       ) AS avg_salary
+FROM employee;
+
+* Ranking Window Functions
+These functions provide rankings of rows within a partition based on specific criteria. Common ranking functions include:
+
+RANK(): Assigns ranks to rows, skipping ranks for duplicates.
+DENSE_RANK(): Assigns ranks to rows without skipping rank numbers for duplicates.
+ROW_NUMBER(): Assigns a unique number to each row in the result set.
+PERCENT_RANK(): Shows the relative rank of a row as a percentage between 0 and 1.
+
+# Common Table Expressions
+A Common Table Expression (CTE) is a temporary result set in SQL that you can reference within a single query. CTEs simplify complex queries, make them easier to read and can be reused multiple times within the same query. It is used for:
+
+Performing recursive operations, such as traversing hierarchical data.
+Breaking down multi-step calculations into manageable parts.
+Replacing nested subqueries in complex data retrieval tasks.
+
+Syntax
+WITH cte_name AS (
+    SELECT query
+)
+SELECT *
+FROM cte_name;
+
+# Stored Procedures
+A stored procedure is a precompiled SQL code that can be saved and reused.
+
+If you have an SQL query that you write over and over again, save it as a stored procedure, and then just call it to execute it.
+
+A stored procedure can also have parameters, so it can act based on the parameter value(s) that is passed.
+
+Key Benefits of Stored Procedures
+Stored procedures are widely used in database management, and have the following benefits:
+
+Code Reusability - The same procedure can be called from various applications
+Improved Performance - Stored procedures are precompiled and runs faster
+Database Security - You can set users permission to run a specific procedure (limits direct access to tables)
+Easy Maintenance - When updating a procedure, it automatically updates all its use
+
+CREATE PROCEDURE procedure_name
+  @param1 datatype,
+  @param2 datatype
+AS
+BEGIN
+  -- SQL_statements to be executed
+  SELECT column1, column2
+  FROM table_name
+  WHERE columnN = @paramN;
+END;
 
